@@ -1,0 +1,21 @@
+name: Rename library page
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move library page into place
+        run: |
+          git config user.name "jillren"
+          git config user.email "jillren@users.noreply.github.com"
+          mkdir -p library
+          git mv library-index.html library/index.html
+          git commit -m "Rename library-index.html to library/index.html"
+          git push
